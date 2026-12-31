@@ -1,0 +1,23 @@
+---
+// Estructura común: header, índice lateral, columna central, footer y efectos.
+import SiteHeader from "@/components/shell/SiteHeader";
+import IndexRail from "@/components/shell/IndexRail";
+import Effects from "@/components/shell/Effects";
+import SiteFooter from "@/components/shell/SiteFooter.astro";
+
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+---
+
+<div class="relative z-10 flex min-h-dvh flex-col">
+  <SiteHeader client:load />
+  <IndexRail client:load pathname={pathname} />
+  <div class="flex-1 px-1 sm:px-2">
+    <main class="portfolio-shell border-x border-line">
+      <div class="flex flex-col">
+        <slot />
+        <SiteFooter />
+      </div>
+    </main>
+  </div>
+</div>
+<Effects client:load />

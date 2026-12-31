@@ -1,0 +1,31 @@
+# Jendry De León Abreu
+
+> Desarrollador Full Stack de Santo Domingo, República Dominicana (@tuerre). Construye soluciones web y móviles con React, Next.js, Node.js y TypeScript.
+
+Actualmente es Full Stack Developer Intern en XpertCode y CEO & Founder de Kodaris (https://kodaris.dev). Antes lideró el desarrollo FrontEnd de un ecosistema de gestión institucional para más de 700 estudiantes en el Instituto Técnico Salesiano.
+
+## Páginas
+- [Inicio](https://tuerre.vercel.app/): perfil, actividad, experiencia, stack y contacto
+- [Proyectos](https://tuerre.vercel.app/projects): todos los proyectos
+- [Caso de estudio: SarLight](https://tuerre.vercel.app/projects/sarlight): datos radar NISAR, NASA Space Apps Challenge 2026
+- [Currículum](https://tuerre.vercel.app/resume): experiencia, educación y certificaciones
+- [Cómo trabajo](https://tuerre.vercel.app/how-i-work)
+- [Blog](https://tuerre.vercel.app/blog): artículos técnicos
+
+## Proyectos destacados
+- [SarLight](https://sarlight.vercel.app): globo interactivo con datos radar del satélite NISAR; mención de honor local en NASA Space Apps Challenge 2026
+- [TocToc](https://toctoc85.vercel.app): detección de losetas huecas mediante análisis acústico e IA; Top 1 mundial en ConstruThon 2026
+- [Amanera](https://github.com/tuerre/incidents-app): gestión de incidencias hoteleras, web y móvil
+
+## Logros
+- Top 1 mundial, ConstruThon 2026 (AECODE)
+- Top 4 mundial, INDOTEL x MAGIC CTF 2026
+- Mención de honor local, NASA Space Apps Challenge 2026
+- Ganador, The Coding Space RD
+
+## Contacto
+- Correo: jendryjhancel@gmail.com
+- [GitHub](https://github.com/tuerre)
+- [LinkedIn](https://linkedin.com/in/tuerre)
+- [X](https://x.com/tuerredev)
+- [CV en PDF](https://tuerre.vercel.app/CV-JendryDeLeonAbreu.pdf)

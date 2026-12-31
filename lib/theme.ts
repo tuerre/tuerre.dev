@@ -15,9 +15,9 @@ function getSystemTheme(): ResolvedTheme {
 
 function getStoredTheme(): Theme {
   try {
-    return (localStorage.getItem(STORAGE_KEY) as Theme) ?? "system";
+    return (localStorage.getItem(STORAGE_KEY) as Theme) ?? "dark";
   } catch {
-    return "system";
+    return "dark";
   }
 }
 
@@ -54,8 +54,8 @@ export function setTheme(theme: Theme) {
  * than React context.
  */
 export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>("system");
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("light");
+  const [theme, setThemeState] = useState<Theme>("dark");
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("dark");
 
   useEffect(() => {
     const sync = () => {

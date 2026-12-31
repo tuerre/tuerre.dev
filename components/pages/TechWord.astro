@@ -1,0 +1,9 @@
+---
+// Palabra técnica dentro de un párrafo, con su icono.
+interface Props {
+  icon: string;
+}
+const { icon } = Astro.props;
+---
+
+<span class="inline-flex items-baseline gap-1 font-medium whitespace-nowrap text-fg"><img src={`/icons/${icon}.svg`} alt="" width="14" height="14" class:list={["relative top-[2px] size-[14px] shrink-0 object-contain", icon === "nextjs" && "dark:invert"]} /><slot /></span>
