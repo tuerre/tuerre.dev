@@ -35,10 +35,14 @@ async function fetchContributions(): Promise<Activity[]> {
   const base =
     import.meta.env.GITHUB_CONTRIBUTIONS_API_URL ||
     "https://github-contributions-api.jogruber.de";
-  const res = await fetch(`${base}/v4/${USERNAME}?y=last`);
-  if (!res.ok) return [];
-  const data = (await res.json()) as GitHubContributionsResponse;
-  return data.contributions ?? [];
+  try {
+    const res = await fetch(`${base}/v4/${USERNAME}?y=last`);
+    if (!res.ok) return [];
+    const data = (await res.json()) as GitHubContributionsResponse;
+    return data.contributions ?? [];
+  } catch {
+    return [];
+  }
 }
 
 export const GET: APIRoute = async () => {
