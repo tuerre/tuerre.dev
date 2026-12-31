@@ -14,8 +14,7 @@ Actualmente es Full Stack Developer Intern en XpertCode y CEO & Founder de Kodar
 
 ## Proyectos destacados
 - [SarLight](https://sarlight.vercel.app): globo interactivo con datos radar del satélite NISAR; mención de honor local en NASA Space Apps Challenge 2026
-- [TocToc](https://toctoc85.vercel.app): detección de losetas huecas mediante análisis acústico e IA; Top 1 mundial en ConstruThon 2026
-- [Amanera](https://github.com/tuerre/incidents-app): gestión de incidencias hoteleras, web y móvil
+- [Earshot MCP](https://github.com/tuerre/earshot-mcp): servidor MCP local para transcribir y analizar audio con Gemini
 
 ## Logros
 - Top 1 mundial, ConstruThon 2026 (AECODE)

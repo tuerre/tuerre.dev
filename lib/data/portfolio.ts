@@ -75,7 +75,7 @@ export interface Project {
   live?: string;
   github?: string;
   caseStudy?: string;
-  /** Aparece en la home (los tres del CV). */
+  /** Aparece en la home. */
   featured?: boolean;
 }
 
@@ -93,51 +93,15 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "toctoc",
-    name: "TocToc",
-    description: "Detección de losetas huecas mediante análisis acústico e inteligencia artificial: analiza el sonido para identificar qué losetas tienen vacíos. El proyecto obtuvo el Top 1 mundial en ConstruThon 2026, organizado por AECODE.",
+    slug: "earshot-mcp",
+    name: "Earshot MCP",
+    description: "Servidor MCP local para que Claude, Cursor y otros asistentes transcriban y analicen reuniones y notas de voz, algo que no pueden escuchar por sí solos. Entrega hablantes, marcas de tiempo, resúmenes y tareas pendientes usando tu propia API key de Gemini.",
     image: "/placeholder.svg",
     placeholder: true,
-    tags: ["IA", "Análisis acústico"],
+    tags: ["MCP", "TypeScript", "Node.js", "Gemini API", "Zod"],
     year: "2026",
-    live: "https://toctoc85.vercel.app",
+    github: "https://github.com/tuerre/earshot-mcp",
     featured: true,
-  },
-  {
-    slug: "amanera",
-    name: "Amanera",
-    description: "Aplicación web y móvil para la gestión de incidencias hoteleras en tiempo real. La versión móvil está construida con React Native y Expo, y la web con Next.js y Tailwind CSS, sobre una base de datos PostgreSQL.",
-    image: "/amanera.webp",
-    tags: ["React Native", "Expo", "Next.js", "Tailwind CSS", "PostgreSQL"],
-    github: "https://github.com/tuerre/incidents-app",
-    featured: true,
-  },
-  // fuera del CV
-  {
-    slug: "taipeando",
-    name: "Taipeando",
-    description: "Herramienta de refinamiento de texto con IA que mejora la gramática y ajusta el tono, el tipo y la longitud.",
-    image: "/taipeando.webp",
-    tags: ["Groq", "React", "Next.js", "Llama 3.3", "TypeScript", "Tailwind CSS"],
-    live: "https://taipeando.vercel.app",
-    github: "https://github.com/tuerre/taipeando",
-  },
-  {
-    slug: "syntbot",
-    name: "SyntBot",
-    description: "Bot privado de Discord para la moderación de servidores: roles, canales, mensajes, logs avanzados y sanciones automatizadas por niveles.",
-    image: "/placeholder.svg",
-    placeholder: true,
-    tags: ["Node.js", "Discord.js", "PostgreSQL", "Vue.js"],
-    github: "https://github.com/tuerre/SyntBot",
-  },
-  {
-    slug: "focus-mode",
-    name: "Focus Mode Extension",
-    description: "Extensión de Chrome que bloquea sitios web durante un tiempo definido, con modo AFK personalizable.",
-    image: "/focusmode.webp",
-    tags: ["HTML5", "CSS3", "JavaScript", "Chrome Extension"],
-    github: "https://github.com/tuerre/focus-mode-extension",
   },
 ];
 
