@@ -1,0 +1,57 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Shell from "@/src/components/Shell.astro";
+import BackButton from "@/components/pages/BackButton";
+import { StripeDivider } from "@/components/ui/StripeDivider";
+import { howIWork } from "@/lib/data/portfolio";
+
+const ICONS: Record<string, string> = {
+  TypeScript: "typescript",
+  React: "react",
+  "React Native": "react",
+  "Next.js": "nextjs",
+  "Node.js": "nodejs",
+  PostgreSQL: "postgresql",
+};
+---
+
+<Layout
+  title="Cómo trabajo"
+  description="Cómo trabaja Jendry De León Abreu: desarrollo Full Stack de principio a fin, desde la interfaz hasta las APIs, los datos y el despliegue."
+  canonicalPath="/how-i-work"
+>
+  <Shell>
+    <div class="screen-line-bottom px-3 py-6 sm:px-5 sm:py-8">
+      <BackButton client:load href="/#about" label="Volver al inicio" />
+      <h1 class="mt-6 font-heading text-2xl font-medium tracking-tight text-fg sm:text-3xl">Cómo trabajo</h1>
+      <div class="mt-5 max-w-[38rem] space-y-4 text-[14px] leading-[1.75] text-fg/85 sm:text-[15px]">
+        {howIWork.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+    <StripeDivider />
+    <section class="px-3 py-6 sm:px-5 sm:py-8" aria-labelledby="toolkit-title">
+      <h2 id="toolkit-title" class="font-heading text-lg font-medium text-fg sm:text-xl">
+        Algunas herramientas que uso
+      </h2>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        {
+          howIWork.tools.map((tool) => (
+            <div class="border border-border bg-card p-4">
+              <h3 class="font-mono text-xs tracking-wider text-dim uppercase">{tool.group}</h3>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {tool.items.map((item) => (
+                  <li class="inline-flex h-7 items-center gap-1.5 border border-border bg-chip px-2.5 font-mono text-xs text-fg">
+                    {ICONS[item] && (
+                      <img src={`/icons/${ICONS[item]}.svg`} alt="" width="14" height="14" class:list={["size-3.5 object-contain", (ICONS[item] === "nextjs" || ICONS[item] === "postgresql") && "dark:invert"]} />
+                    )}
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </Shell>
+</Layout>

@@ -1,101 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Container from "../components/Container.astro";
-import PageNavbar from "@/components/PageNavbar";
-import PageHeading from "@/components/PageHeading";
-import ProjectCard from "@/components/ProjectCard";
-import type { ProjectCardProps } from "@/components/ProjectCard";
-import Divider from "@/components/Divider";
-import Footer from "@/components/sections/Footer";
-
-const projectsList: ProjectCardProps[] = [
-  {
-    title: "SarLight — NASA Space Apps Challenge 2026",
-    description:
-      "Globo interactivo que convierte datos reales de radar del satélite NISAR (NASA–ISRO) en historias fáciles de entender: inundaciones, vientos, sequías, deslizamientos, sismos y glaciares. Incluye modo historia con explicaciones científicas, vista técnica para científicos, evaluación de riesgo para comunidades y un asistente con IA. Más de 80 casos analizados desde República Dominicana hasta el mundo. Desarrollado en equipo de 3 para el NASA Space Apps Challenge, con mención de honor.",
-    image: "/sarlight.webp",
-    tags: ["Next.js", "React", "TypeScript", "Python", "NASA NISAR", "Groq"],
-    liveLink: "https://sarlight.vercel.app",
-    githubLink: "https://github.com/Bryan-De-Jesus-Mejia/SarLight-NSAC2026",
-    isLive: true,
-    award: "Mención de Honor · NASA Space Apps",
-  },
-  {
-    title: "Amanera — Gestión de Incidencias para Hoteles",
-    description:
-      "Plataforma completa para la gestión de incidencias en hoteles, con una app móvil para huéspedes y empleados, y un panel web administrativo. Los huéspedes reportan problemas desde su habitación, los empleados los gestionan en tiempo real, y los administradores supervisan todo desde el panel.",
-    image: "/amanera.webp",
-    tags: ["React Native", "Expo", "Next.js", "Tailwind CSS", "PostgreSQL"],
-    githubLink: "https://github.com/tuerre/incidents-app",
-    isLive: false,
-  },
-    {
-    title: "Taipeando",
-    description:
-      "Taipeando es una herramienta de refinamiento de texto con IA que mejora la gramática del texto, refina el tono, el tipo y la longitud.",
-    image: "/taipeando.webp",
-    tags: [
-      "Groq",
-      "React",
-      "Next.js",
-      "Llama 3.3",
-      "TypeScript",
-      "Tailwind CSS",
-    ],
-    liveLink: "https://taipeando.vercel.app",
-    githubLink: "https://github.com/tuerre/taipeando",
-    isLive: true,
-  },
-  {
-    title: "FluxoApp",
-    description:
-      "Aplicación web moderna para gestión de gastos personales con enfoque en UX, rendimiento y escalabilidad. Permite registrar gastos, categorías, presupuestos y métodos de pago, visualizar reportes financieros interactivos, comparar periodos y exportar a Excel.",
-    image: "/fluxo.webp",
-    tags: [
-      "Next.js",
-      "React",
-      "Node.js",
-      "Supabase",
-      "PostgreSQL",
-      "Tailwind CSS",
-      "TypeScript",
-    ],
-    liveLink: "https://fluxomanagement.vercel.app",
-    githubLink: "https://github.com/tuerre/FluxoApp",
-    isLive: true,
-  },
-  {
-    title: "Focus Mode Extension",
-    description:
-      "Extensión para Google Chrome que permite bloquear ciertos sitios web durante un período de tiempo definido. Permite gestionar los sitios bloqueados, bloquearlos durante un tiempo específico y personalizar el modo AFK. Disponible en modo DEV.",
-    image: "/focusmode.webp",
-    tags: ["HTML5", "CSS3", "JavaScript", "Chrome Extension"],
-    githubLink: "https://github.com/tuerre/focus-mode-extension",
-    isLive: false,
-    isBuilding: true,
-  },
-    {
-    title: "LunarPaws — Gestión de Usuarios y Animales",
-    description:
-      "Aplicación web que permite a los usuarios registrarse, iniciar sesión, tener un perfil público personalizado y gestionar animales. Construida con Astro y Tailwind en el frontend y Node.js con Express en el backend, utilizando Supabase como base de datos y autenticación segura con JWT.",
-    image: "/lunarpaws.webp",
-    tags: ["Node.js", "Express", "Supabase", "Astro", "React", "Tailwind CSS"],
-    githubLink: "https://github.com/tuerre/gestion-animales",
-    isLive: false,
-  },
-];
-
-const total = projectsList.length;
-
-function cellClass(idx: number) {
-  return [
-    "px-8 py-6 md:px-16 md:py-8",
-    idx % 2 === 0 ? "md:pr-8 md:pl-16" : "md:pr-16 md:pl-8",
-    idx === total - 1 ? "border-b-0" : "border-b",
-    idx < 2 ? "md:border-b" : "md:border-b-0",
-    idx % 2 === 0 ? "md:border-r" : "md:border-r-0",
-  ].join(" ");
-}
+import Shell from "@/src/components/Shell.astro";
+import BackButton from "@/components/pages/BackButton";
+import Projects from "@/components/sections/Projects";
 
 const description =
   "Explora los proyectos desarrollados por Jendry De León Abreu, incluyendo sistemas de gestión de incidencias, aplicaciones de finanzas personales, gestión de usuarios y animales, y aplicaciones full-stack construidas con React, Next.js, Node.js, TypeScript y PostgreSQL.";
@@ -125,25 +32,14 @@ const description =
   ogTitle="Proyectos — Jendry De León Abreu"
   ogDescription="Explora mi colección de aplicaciones full-stack y proyectos de desarrollo web."
 >
-  <Container>
-    <PageNavbar client:load title="Inicio" backHref="/" />
-    <PageHeading
-      title="Proyectos"
-      className="text-4xl"
-      subtitle="Una colección de proyectos que he construido!"
-    />
-    <div class="relative">
-      <div class="grid w-full grid-cols-1 md:grid-cols-2">
-        {
-          projectsList.map((project, idx) => (
-            <div class={cellClass(idx)}>
-              <ProjectCard client:visible {...project} />
-            </div>
-          ))
-        }
-      </div>
+  <Shell>
+    <div class="screen-line-bottom px-3 py-6 sm:px-5 sm:py-8">
+      <BackButton client:load href="/#projects" />
+      <h1 class="mt-6 font-heading text-2xl font-medium tracking-tight text-fg sm:text-3xl">Proyectos</h1>
+      <p class="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted sm:text-sm">
+        Una colección de proyectos que he construido!
+      </p>
     </div>
-    <Divider />
-    <Footer />
-  </Container>
+    <Projects client:load mode="projects" />
+  </Shell>
 </Layout>

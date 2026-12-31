@@ -31,8 +31,6 @@ export default defineConfig({
   site: "https://tuerre.vercel.app",
   adapter: vercel(),
   redirects: {
-  "/resume": "/CV-JendryDeLeonAbreu.pdf",
-
   "/es": "/",
   "/es/projects": "/projects",
   "/es/resume": "/CV-JendryDeLeonAbreu.pdf",

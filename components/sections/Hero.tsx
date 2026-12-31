@@ -1,119 +1,114 @@
-"use client";
+import { useEffect, useRef, useState } from "react";
+import { BadgeCheck, Briefcase, Check, LayoutGrid, MapPin } from "lucide-react";
+import { BorderBeam } from "@/components/ui/BorderBeam";
+import { SketchOutline } from "@/components/ui/SketchOutline";
+import { profile, socials } from "@/lib/data/portfolio";
+import { mountBanner } from "@/lib/effects/webgl-banner";
+import { BTN, BTN_PRIMARY } from "@/lib/ui";
+import { useCopy } from "@/lib/use-copy";
 
-import { useEffect, useState } from "react";
-import { useTheme } from "@/lib/theme";
-import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
-import { Repeat } from "lucide-react";
-import { FlipWords } from "@/components/ui/flip-words";
-import useSound from "use-sound";
+const github = socials.find((s) => s.id === "github")!.href;
 
-const words = [
-  "Desarrollador Web Full-Stack",
-  "Estudiante de Desarrollo de Sistemas",
-  "Entusiasta de la Programación",
-];
-
-export default function Hero() {
-  const [isAnime, setIsAnime] = useState(true);
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  const [dateTime, setDateTime] = useState("");
-  const [toggle] = useSound("/sounds/toggle.mp3");
-  const [avatar] = useSound("/sounds/photo-change.mp3");
-
+function Clock() {
+  const [time, setTime] = useState("");
   useEffect(() => {
-    setMounted(true);
-
-    const update = () => {
-      const now = new Date();
-      setDateTime(
-        now.toLocaleTimeString("es-DO", {
-          timeZone: "America/Santo_Domingo",
-          hour: "numeric",
-          minute: "2-digit",
-          hour12: true,
-        }),
-      );
-    };
-
-    update();
-    const interval = setInterval(update, 1000);
-    return () => clearInterval(interval);
+    const format = new Intl.DateTimeFormat("en-GB", {
+      timeZone: profile.timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const tick = () => setTime(format.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
   }, []);
+  if (!time) return null;
+  return (
+    <div
+      aria-label={`Hora local en ${profile.shortLocation}`}
+      className="pointer-events-none absolute top-2.5 right-2.5 z-30 border border-white/15 bg-black/50 px-2 py-0.5 font-mono text-[11px] text-white/90 tabular-nums backdrop-blur-sm"
+    >
+      {time} {profile.timeZoneLabel}
+    </div>
+  );
+}
+
+function Banner() {
+  const wrapper = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => (wrapper.current && canvas.current ? mountBanner(wrapper.current, canvas.current) : undefined), []);
 
   return (
-    <>
-      <div className="relative flex flex-col-reverse items-center gap-6 px-8 py-6 md:grid md:grid-cols-[1fr_auto] md:items-start md:gap-8 md:px-13">
-        <div className="pointer-events-none absolute bottom-0 left-1/2 z-0 w-screen -translate-x-1/2 border-b" />
-        <div className="relative z-10 flex w-full flex-col justify-between gap-1 py-2 md:text-left">
-          <div>
-            <h1 className="font-heading text-3xl">Jendry Jhansel, 18</h1>
-            <div className="text-muted-foreground pb-3 text-sm">
-              <FlipWords
-                className="text-muted-foreground dark:text-muted-foreground px-0"
-                words={words}
+    <div className="relative overflow-hidden bg-[#01030a]">
+      <Clock />
+      <div
+        ref={wrapper}
+        role="img"
+        aria-label="Banner animado de ondas de luz azul"
+        className="relative h-28 w-full overflow-hidden select-none min-[24rem]:h-32 sm:h-44 md:h-48"
+        style={{ background: "radial-gradient(ellipse 65% 110% at 72% 45%, #30559b 0%, #0b1e44 38%, #020613 72%, #010209 100%)" }}
+      >
+        <canvas ref={canvas} aria-hidden="true" className="block size-full" />
+        </div>
+      {/* Sobresale 1px para que no asome una línea azul en el borde inferior. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px h-20 bg-linear-to-t from-bg from-5% via-bg/30 to-transparent" />
+    </div>
+  );
+}
+
+export default function Hero() {
+  const { copied, copy } = useCopy(2000);
+
+  return (
+    <section id="home" className="screen-line-bottom scroll-mt-16">
+      <Banner />
+      <div className="px-3 pb-5 sm:px-5 sm:pb-6">
+        <div className="relative z-10 -mt-10 flex items-end gap-4 sm:-mt-12 sm:gap-5">
+          <div className="group pixel-shadow relative size-20 shrink-0 rounded-2xl sm:size-24">
+            <div className="size-full overflow-hidden rounded-2xl bg-surface">
+              <img
+                src={profile.avatar}
+                alt={`Avatar de ${profile.name}`}
+                width={96}
+                height={96}
+                fetchPriority="high"
+                className="size-full object-cover transition-transform duration-300 [image-rendering:pixelated] group-hover:scale-105"
               />
             </div>
+            <BorderBeam radius={16} />
           </div>
-          <div className="text-muted-foreground flex flex-col gap-3 text-pretty">
-            <p className="text-sm">
-              Hola, soy Jendry — Estudiante de último año de bachillerato en
-              Desarrollo de Sistemas Informáticos y Bases de Datos, apasionado
-              por construir productos y herramientas prácticas que la gente
-              realmente utilice.
-            </p>
-            <p className="text-sm">
-              Actualmente me estoy adentrando en Next.js para diseñar
-              aplicaciones web robustas y escalables, y convertir workflows
-              complejos en una experiencia fluida y automatizada.
-            </p>
-            <p className="text-sm">
-              Cuando estoy lejos del teclado, me relajo con juegos, series,
-              documentales y disfruto de la música, el gym y el deporte.
-            </p>
+          <div className="min-w-0 pb-0.5">
+            <div className="flex items-center gap-1.5">
+              <h1 className="font-heading text-xl font-medium tracking-tight text-fg sm:text-2xl">{profile.name}</h1>
+              <BadgeCheck className="size-[18px] shrink-0 text-fg transition-colors hover:text-lily" aria-label="Verificado" />
+            </div>
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted sm:text-[13px]">
+              <a href={github} target="_blank" rel="noopener noreferrer" className="font-mono transition-colors hover:text-lily">
+                @{profile.handle}
+              </a>
+              <span className="inline-flex items-center gap-1 text-dim">
+                <MapPin className="size-3.5" aria-hidden="true" />
+                {profile.shortLocation}
+              </span>
+            </div>
           </div>
         </div>
-
-        <div className="relative mx-auto shrink-0 md:mx-0 md:mr-3">
-          <div className="absolute -top-1 -right-5 z-50 md:top-3 md:-right-5">
-            {mounted && (
-              <AnimatedThemeToggler
-                theme={resolvedTheme === "dark" ? "dark" : "light"}
-                onThemeChange={(newTheme) => setTheme(newTheme)}
-                onClick={() => toggle()}
-                variant="square"
-                className="bg-card hover:bg-background flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-colors [&>svg]:h-4 [&>svg]:w-4"
-              />
-            )}
-          </div>
-          <div className="group bg-card relative mt-4 rounded-2xl border p-3 transition-shadow duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12),0_2px_8px_rgba(0,0,0,0.06)] md:mt-8">
-            <img
-              src={isAnime ? "/avatar.webp" : "/anime.webp"}
-              className="h-52 w-52 rounded-xl object-cover transition-all duration-300"
-            />
-            <p className="text-muted-foreground mx-auto mt-2 w-52 text-center text-[11px] font-medium tracking-tight">
-              {dateTime ? (
-                <>
-                  <span>Rep. Dom.</span>
-                  <span> · </span>
-                  <span>{dateTime}</span>
-                </>
-              ) : (
-                "—"
-              )}
-            </p>
-            <button
-              onClick={() => {
-                (setIsAnime(!isAnime), avatar());
-              }}
-              className="bg-card hover:bg-background absolute right-4 bottom-10 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border shadow-sm transition-colors md:right-4 md:bottom-10"
-              title="Cambiar a Versión Anime"
-            >
-              <Repeat size={13} />
-            </button>
-          </div>
+        <p className="mt-4 max-w-[38rem] text-[13px] leading-relaxed text-fg/90 sm:text-[15px]">{profile.tldr}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-2.5">
+          <button type="button" onClick={() => copy(profile.email)} className={BTN_PRIMARY} aria-label={`Contrátame: copiar el correo ${profile.email}`}>
+            <SketchOutline seed={11} over={4} />
+            {copied ? <Check className="size-3.5 text-emerald" /> : <Briefcase className="size-3.5" />}
+            <span>{copied ? "¡Correo copiado!" : "Contrátame"}</span>
+          </button>
+          <a href="/#projects" className={BTN}>
+            <SketchOutline seed={19} over={4} />
+            <LayoutGrid className="size-3.5 text-muted transition-colors group-hover:text-lily" />
+            <span>Ver proyectos</span>
+          </a>
         </div>
       </div>
-    </>
+    </section>
   );
 }

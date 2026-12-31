@@ -1,67 +1,70 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Container from "../components/Container.astro";
-import { getCollection } from "astro:content";
+import Shell from "../components/Shell.astro";
+import { StripeDivider } from "@/components/ui/StripeDivider";
+import { MarginNote } from "@/components/ui/MarginNote";
 
 import Hero from "@/components/sections/Hero";
-import Contact from "@/components/sections/Contact";
-import GithubActivity from "@/components/sections/GithubActivity";
+import SocialStrip from "@/components/sections/SocialStrip";
+import QuickInfo from "@/components/sections/QuickInfo";
+import Activity from "@/components/sections/Activity";
+import About from "@/components/sections/About";
+import ProductWork from "@/components/sections/ProductWork";
 import Projects from "@/components/sections/Projects";
-import TechStack from "@/components/sections/TechStack";
+import Achievements from "@/components/sections/Achievements";
 import Experience from "@/components/sections/Experience";
-import Connect from "@/components/sections/Connect";
-import { Quote } from "@/components/sections/Quote";
-import Footer from "@/components/sections/Footer";
+import Stack from "@/components/sections/Stack";
+import Writing from "@/components/sections/Writing";
+import Contact from "@/components/sections/Contact";
+import { getCollection } from "astro:content";
 
-import Heading from "@/components/Heading";
-import BlogCard from "@/components/BlogCard";
-import HeadingButton from "@/components/HeadingButton";
-
-const blogs = (await getCollection("blogs"))
-  .sort(
-    (a, b) =>
-      new Date(b.data.publishedAt).getTime() -
-      new Date(a.data.publishedAt).getTime(),
-  )
-  .slice(0, 2);
-
-const total = blogs.length;
-
-function cellClass(idx: number) {
-  return [
-    "px-8 py-6 md:px-16 md:py-8",
-    idx % 2 === 0 ? "md:pr-8 md:pl-16" : "md:pr-16 md:pl-8",
-    idx < total - 1 ? "border-b md:border-b-0" : "",
-    idx % 2 === 0 && idx < total - 1 ? "md:border-r" : "md:border-r-0",
-  ]
-    .filter(Boolean)
-    .join(" ");
-}
+const blogs = (await getCollection("blogs")).sort(
+  (a, b) => new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime(),
+);
+const posts = blogs.slice(0, 3).map(({ data }) => ({
+  slug: data.slug,
+  title: data.title,
+  publishedAt: data.publishedAt,
+  readingTime: data.readingTime,
+  topic: data.tags?.[0],
+}));
 ---
 
 <Layout useTitleTemplate={false}>
-  <Container>
+  <Shell>
     <Hero client:load />
+    <SocialStrip client:load />
+    <QuickInfo client:load />
+
+    <StripeDivider />
+    <Activity client:visible />
+
+    <StripeDivider />
+    <About />
+
+    <StripeDivider />
+    <MarginNote variant="work" text="en producción" />
+    <ProductWork />
+
+    <StripeDivider />
+    <MarginNote variant="projects" text="ratos libres" />
+    <Projects client:load />
+
+    <StripeDivider />
+    <Achievements />
+
+    <StripeDivider />
+    <Experience client:load />
+
+    <StripeDivider />
+    <MarginNote variant="stack" text="mis herramientas" />
+    <Stack />
+
+    <StripeDivider />
+    <Writing posts={posts} total={blogs.length} />
+
+    <StripeDivider />
+    <MarginNote variant="contact" text="di hola" />
     <Contact client:load />
-    <GithubActivity client:visible />
-    <Projects client:visible />
-    <TechStack client:visible />
-    <Experience />
-
-    <Heading title="Blog" />
-    <div class="grid w-full grid-cols-1 md:grid-cols-2">
-      {
-        blogs.map((blog, idx) => (
-          <div class={cellClass(idx)}>
-            <BlogCard blog={blog.data} />
-          </div>
-        ))
-      }
-    </div>
-    <HeadingButton title="Ver Todo el Blog" href="/blog" />
-
-    <Connect />
-    <Quote />
-    <Footer />
-  </Container>
+  </Shell>
 </Layout>

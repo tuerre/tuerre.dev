@@ -1,0 +1,22 @@
+---
+import { ArrowUp } from "lucide-react";
+import { StripeDivider } from "@/components/ui/StripeDivider";
+import { BorderBeam } from "@/components/ui/BorderBeam";
+import { profile } from "@/lib/data/portfolio";
+
+---
+
+<footer class="relative">
+  <StripeDivider />
+  <div class="px-4 py-8 text-center sm:px-6">
+    <div class="flex flex-col items-center justify-center gap-3 font-mono text-[11px] text-dim sm:flex-row">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <span aria-hidden="true" class="hidden sm:inline">·</span>
+      <span>Hecho a mano y con cariño</span>
+      <button type="button" data-scroll-top aria-label="Volver arriba" class="relative grid size-8 place-items-center rounded-md text-muted transition-colors hover:text-lily">
+        <ArrowUp className="size-4" />
+        <BorderBeam radius={6} />
+      </button>
+    </div>
+  </div>
+</footer>

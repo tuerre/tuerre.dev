@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Shell from "@/src/components/Shell.astro";
+import ResumeView from "@/components/pages/ResumeView";
+---
+
+<Layout
+  title="Currículum"
+  description="Currículum de Jendry De León Abreu, desarrollador Full Stack en Santo Domingo: experiencia, educación, certificaciones y descarga del CV en PDF."
+  canonicalPath="/resume"
+>
+  <Shell>
+    <ResumeView client:load />
+  </Shell>
+</Layout>
